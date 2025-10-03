@@ -1,0 +1,27 @@
+------------------------------------------------------------
+Trace Table: Transit Fare Reduced by Distance
+------------------------------------------------------------
+
+Step # | Description                                | Variable          | Value / Result
+-------|---------------------------------------------|-------------------|-------------------------
+1      | User enters latitude degrees               | lat_deg           | 51
+2      | User enters latitude minutes               | lat_min           | 2
+3      | User enters latitude seconds               | lat_sec           | 40.445
+4      | User enters longitude degrees              | long_deg          | 114
+5      | User enters longitude minutes              | long_min          | 2
+6      | User enters longitude seconds              | long_sec          | 39.106
+7      | Convert latitude to decimal degrees        | lat_dd            | 51 + (2/60) + (40.445/3600) = 51.04457°
+8      | Convert longitude to decimal degrees       | long_dd           | 114 + (2/60) + (39.106/3600) = 114.04420°
+9      | Convert both to radians (deg × π / 180)    | lat_rad, long_rad | lat_rad=0.8909, long_rad=1.9902
+10     | Destination MRU coords (decimal degrees)   | lat_mru, long_mru | lat_mru=51.01376°, long_mru=114.13369°
+11     | Convert MRU coords to radians              | lat_mru_rad       | 0.8904
+       |                                             | long_mru_rad      | 1.9919
+12     | Find differences (Δφ, Δλ)                  | dphi, dlam        | Δφ=-0.0005, Δλ=0.0017
+13     | Apply Haversine formula, compute 'a'       | a                 | 0.00000314
+14     | Compute 'c'                                | c                 | 0.00354
+15     | Distance = R × c, R=6371 km                | d                 | 22.6 km
+16     | Compute reduction                          | reduction         | 1/(0.4 + e^(3-d)) = 2.30
+17     | Calculate fare = full_fare - reduction     | fare              | 3.70 - 2.30 = 1.40
+18     | Round fare to nearest dime                 | fare              | 1.40
+19     | Display result                             | output            | "Distance: 22.6 km. Fare: $1.40"
+------------------------------------------------------------
